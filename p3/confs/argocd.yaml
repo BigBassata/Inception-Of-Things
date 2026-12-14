@@ -9,8 +9,7 @@ spec:
     repoURL: https://github.com/BigBassata/Inception-Of-Things.git
     targetRevision: HEAD
     path: p3/manifests 
- k3d cluser create staging
- destination:
+  destination:
     server: https://kubernetes.default.svc
     namespace: dev
   syncPolicy:
