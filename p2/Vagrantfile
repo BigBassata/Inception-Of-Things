@@ -1,0 +1,24 @@
+Vagrant.configure("2") do |config|
+
+
+  config.vm.define "clmanoukS" do |server|
+    server.vm.box = "cloud-image/debian-13"
+    server.vm.hostname = "clmanoukS"
+    server.vm.network "private_network", ip: "192.168.56.110"
+    server.vm.provider "libvirt" do |lv|
+      lv.uri = "qemu:///system"
+      lv.memory = 2048
+      lv.cpus = 2
+    end
+    server.vm.provision "file", source: "apps", destination: "/tmp"
+    server.vm.provision "shell", inline: <<-SHELL
+      apt-get update -y
+      apt-get install -y curl
+      IFACE=$(ip -o -4 addr show | grep -F "192.168.56.110/" | awk '{print $2}')
+      curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="--flannel-iface=${IFACE} --node-ip=192.168.56.110" sh -
+      until k3s kubectl get nodes 2>/dev/null | grep -q " Ready"; do sleep 3; done
+      k3s kubectl apply -f /tmp/app1.yaml -f /tmp/app2.yaml -f /tmp/app3.yaml
+    SHELL
+  end
+
+end
