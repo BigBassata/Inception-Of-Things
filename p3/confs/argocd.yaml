@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: appargocd
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/BigBassata/Inception-Of-Things.git
+    targetRevision: HEAD
+    path: p3/manifests 
+ k3d cluser create staging
+ destination:
+    server: https://kubernetes.default.svc
+    namespace: dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
