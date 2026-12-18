@@ -1,0 +1,63 @@
+# Minimal settings
+global:
+  ingress:
+    configureCertmanager: false
+    class: "traefik"
+  gatewayApi:
+    enabled: false
+    configureCertmanager: false
+  hosts:
+    https: false
+    domain: localhost
+  # Disable Rails bootsnap cache (temporary)
+  rails:
+    bootsnap:
+      enabled: false
+  psql:
+    host: postgres-rw
+    port: 5432
+    password:
+      secret: postgres-app
+      key: password
+  redis:
+    host: valkey
+    auth:
+      secret: valkey-auth
+      key: default-password
+  appConfig:
+    object_store:
+      enabled: true
+      connection:
+        secret: garage-gitlab-object-storage
+        key: config
+    artifacts:
+      enabled: true
+      bucket: gitlab-artifacts
+    lfs:
+      enabled: true
+      bucket: git-lfs
+    uploads:
+      enabled: true
+      bucket: gitlab-uploads
+    packages:
+      enabled: true
+      bucket: gitlab-packages
+registry:
+  enabled: false
+installCertmanager: false
+nginx-ingress:
+  enabled: false
+# Save resources, only 3 CPU
+prometheus:
+  install: false
+gitlab-runner:
+  install: false
+# Reduce replica counts, reducing CPU & memory requirements
+gitlab:
+  webservice:
+    minReplicas: 1
+    maxReplicas: 1
+  sidekiq:
+    minReplicas: 1
+    maxReplicas: 1
+
